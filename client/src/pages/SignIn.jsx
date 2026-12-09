@@ -23,10 +23,22 @@ export default function SignIn() {
     e.preventDefault();
     setSubmitting(true);
     setError(null);
-    const result = await signIn(email, password);
-    setSubmitting(false);
-    if (result.ok) navigate(from, { replace: true });
-    else setError(result.message);
+
+    try {
+
+       const result = await signIn(email, password);
+      setSubmitting(false);
+      
+      if (result.ok) {
+        navigate(from, { replace: true });
+      } else {
+        setError(result.message || 'Invalid credentials. Please try again.');
+      }
+      
+    } catch (error) {
+      setSubmitting(false);
+      setError('An unexpected error occurred. Please try again.');
+    }
   };
 
   return (
