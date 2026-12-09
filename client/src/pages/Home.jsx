@@ -5,9 +5,8 @@ import { PlayCircle, MapPin, Clock } from 'lucide-react';
 import { useContent } from '../context/ContentContext';
 import { PLACEHOLDER_YOUTUBE_ID } from '../data/sermons';
 import HeroSlider from '../components/HeroSlider';
+import { useTranslation } from 'react-i18next'; // <--- Added
 
-// Swap these for real photos of the church/congregation whenever you have
-// them — HeroSlider just needs an array of image URLs.
 const HERO_IMAGES = [
   '/img1.jpg',
   '/img2.jpg',
@@ -23,6 +22,7 @@ const HERO_ALT_TEXTS = [
 ];
 
 export default function Home() {
+  const { t } = useTranslation(); // <--- Added
   const { sermons, articles } = useContent();
   const latestSermon = sermons[0];
   const latestArticles = articles.slice(0, 3);
@@ -40,27 +40,26 @@ export default function Home() {
 
         <div className="relative z-10 mx-auto max-w-content px-5 sm:px-8 py-20 sm:py-28">
           <p className="text-accent font-semibold tracking-wide uppercase text-sm mb-4">
-            Wolaita Soddo, Ethiopia
+            {t('home.hero_location')}
           </p>
           <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight max-w-2xl">
-            A church built on the Word, gathered in Soddo.
+            {t('home.hero_title')}
           </h1>
           <p className="mt-5 max-w-xl text-lg text-white/80">
-            Join us Sunday mornings as we worship, study Scripture together, and grow as a
-            community devoted to Christ.
+            {t('home.hero_desc')}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               to="/about"
               className="rounded-md bg-accent px-6 py-3 font-semibold text-white hover:bg-accent-dark"
             >
-              Plan Your Visit
+              {t('home.plan_visit')}
             </Link>
             <Link
               to="/sermons"
               className="flex items-center gap-2 rounded-md border border-white/30 px-6 py-3 font-semibold text-white hover:bg-white/10"
             >
-              <PlayCircle size={20} /> Watch Latest Sermon
+              <PlayCircle size={20} /> {t('home.watch_sermon')}
             </Link>
           </div>
         </div>
@@ -72,16 +71,16 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <Clock className="text-accent" size={22} />
             <div>
-              <p className="font-semibold text-ink text-sm">Sunday Service</p>
-              <p className="text-sm text-muted">9:00 AM — Soddo Baptist Church</p>
+              <p className="font-semibold text-ink text-sm">{t('home.sunday_service')}</p>
+              <p className="text-sm text-muted">{t('home.service_time')}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <MapPin className="text-accent" size={22} />
             <div>
-              <p className="font-semibold text-ink text-sm">Location</p>
+              <p className="font-semibold text-ink text-sm">{t('home.location')}</p>
               <Link to="/contact" className="text-sm text-muted hover:text-accent">
-                Wolaita Soddo — get directions
+                {t('home.directions')}
               </Link>
             </div>
           </div>
@@ -91,7 +90,7 @@ export default function Home() {
       {/* Latest sermon */}
       {latestSermon && (
         <section className="mx-auto max-w-content px-5 sm:px-8 py-16">
-          <h2 className="text-2xl font-extrabold text-ink mb-6">Latest Sermon</h2>
+          <h2 className="text-2xl font-extrabold text-ink mb-6">{t('home.latest_sermon')}</h2>
           <div className="grid gap-8 sm:grid-cols-2 items-center">
             <div className="aspect-video rounded-lg overflow-hidden bg-ink">
               {hasRealVideo ? (
@@ -103,7 +102,7 @@ export default function Home() {
                 />
               ) : (
                 <div className="flex h-full items-center justify-center text-white/60 text-sm">
-                  Video coming soon
+                  {t('home.video_soon')}
                 </div>
               )}
             </div>
@@ -115,7 +114,7 @@ export default function Home() {
                 {latestSermon.preacher} · {latestSermon.scripture}
               </p>
               <Link to={`/sermons/${latestSermon.id}`} className="inline-block mt-4 font-semibold text-accent hover:underline">
-                Watch full sermon →
+                {t('home.watch_full')}
               </Link>
             </div>
           </div>
@@ -126,9 +125,9 @@ export default function Home() {
       <section className="bg-paper-2 border-t border-border">
         <div className="mx-auto max-w-content px-5 sm:px-8 py-16">
           <div className="flex items-end justify-between mb-6">
-            <h2 className="text-2xl font-extrabold text-ink">Recent Articles</h2>
+            <h2 className="text-2xl font-extrabold text-ink">{t('home.recent_articles')}</h2>
             <Link to="/articles" className="text-sm font-semibold text-accent hover:underline">
-              View all
+              {t('home.view_all')}
             </Link>
           </div>
           <div className="grid gap-6 sm:grid-cols-3">

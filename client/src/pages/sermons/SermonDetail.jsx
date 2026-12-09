@@ -7,12 +7,14 @@ import { useAuth } from '../../context/AuthContext';
 import { getErrorMessage } from '../../api/client';
 import { PLACEHOLDER_YOUTUBE_ID } from '../../data/sermons';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import { useTranslation } from 'react-i18next';
 
 export default function SermonDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { getById, remove } = useContent();
   const { isAdmin } = useAuth();
+  const { t } = useTranslation();
   const [showModal, setShowModal] = useState(false);
   const [deleteError, setDeleteError] = useState(null);
 
@@ -21,8 +23,8 @@ export default function SermonDetail() {
   if (!sermon) {
     return (
       <div className="mx-auto max-w-content px-5 py-20 text-center">
-        <p className="text-muted">Sermon not found.</p>
-        <Link to="/sermons" className="text-accent hover:underline">← Back to Sermons</Link>
+        <p className="text-muted">{t('sermons.not_found')}</p>
+        <Link to="/sermons" className="text-accent hover:underline">{t('sermons.back_to_sermons')}</Link>
       </div>
     );
   }
@@ -50,15 +52,10 @@ export default function SermonDetail() {
 
       <div className="aspect-video rounded-lg overflow-hidden bg-ink mb-8">
         {hasVideo ? (
-          <iframe
-            className="h-full w-full"
-            src={`https://www.youtube.com/embed/${sermon.youtubeId}`}
-            title={sermon.title}
-            allowFullScreen
-          />
+          <iframe className="h-full w-full" src={`https://www.youtube.com/embed/${sermon.youtubeId}`} title={sermon.title} allowFullScreen />
         ) : (
           <div className="flex h-full items-center justify-center text-white/50 text-sm">
-            Video coming soon
+            {t('sermons.video_soon')}
           </div>
         )}
       </div>
@@ -74,18 +71,18 @@ export default function SermonDetail() {
       {isAdmin && (
         <div className="mt-10 flex gap-3 pt-8 border-t border-border">
           <button onClick={() => navigate(`/sermons/${sermon.id}/edit`)} className="flex items-center gap-1.5 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink/90">
-            <Pencil size={15} /> Edit
+            <Pencil size={15} /> {t('common.edit')}
           </button>
           <button onClick={() => setShowModal(true)} className="flex items-center gap-1.5 rounded-md border border-accent/40 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/5">
-            <Trash2 size={15} /> Delete
+            <Trash2 size={15} /> {t('common.delete')}
           </button>
         </div>
       )}
 
       <ConfirmDialog
         open={showModal}
-        title="Delete this sermon?"
-        body="This action can't be undone."
+        title={t('sermons.delete_title')}
+        body={t('sermons.delete_body')}
         onConfirm={handleDelete}
         onCancel={() => setShowModal(false)}
       />

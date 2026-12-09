@@ -4,40 +4,35 @@ import { Helmet } from 'react-helmet-async';
 import { Plus } from 'lucide-react';
 import { useContent } from '../../context/ContentContext';
 import { useAuth } from '../../context/AuthContext';
+import { useTranslation } from 'react-i18next';
 
 export default function ArticlesList() {
   const { articles } = useContent();
   const { isAdmin } = useAuth();
+  const { t } = useTranslation();
 
   return (
     <div>
-      <Helmet><title>Articles · GCBC</title></Helmet>
+      <Helmet><title>{t('articles.title')} · GCBC</title></Helmet>
 
-      {/* Hero */}
       <section
         className="relative flex min-h-[320px] items-end bg-cover bg-center text-white"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80')",
-        }}
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80')" }}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30" />
         <div className="relative mx-auto max-w-content w-full px-5 sm:px-8 pb-12 flex items-end justify-between gap-4 flex-wrap">
           <div>
             <p className="text-accent font-semibold tracking-wide uppercase text-sm mb-3">
-              Teaching & reflection
+              {t('articles.teaching_reflection')}
             </p>
-            <h1 className="text-4xl sm:text-5xl font-extrabold">Articles</h1>
+            <h1 className="text-4xl sm:text-5xl font-extrabold">{t('articles.title')}</h1>
             <p className="mt-2 text-white/80 max-w-md">
-              Writing from our pastors and members on faith and everyday life.
+              {t('articles.hero_desc')}
             </p>
           </div>
           {isAdmin && (
-            <Link
-              to="/articles/new"
-              className="flex items-center gap-1.5 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-dark"
-            >
-              <Plus size={16} /> New Article
+            <Link to="/articles/new" className="flex items-center gap-1.5 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-dark">
+              <Plus size={16} /> {t('articles.new_article')}
             </Link>
           )}
         </div>
@@ -45,15 +40,11 @@ export default function ArticlesList() {
 
       <div className="mx-auto max-w-content px-5 sm:px-8 py-12">
         {articles.length === 0 ? (
-          <p className="text-muted">No articles yet.</p>
+          <p className="text-muted">{t('articles.no_articles')}</p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {articles.map((article) => (
-              <Link
-                key={article.id}
-                to={`/articles/${article.id}`}
-                className="group rounded-lg overflow-hidden border border-border hover:shadow-md transition-shadow"
-              >
+              <Link key={article.id} to={`/articles/${article.id}`} className="group rounded-lg overflow-hidden border border-border hover:shadow-md transition-shadow">
                 <img src={article.image} alt="" className="h-44 w-full object-cover" />
                 <div className="p-4">
                   <h3 className="font-bold text-ink leading-snug group-hover:text-accent">{article.title}</h3>

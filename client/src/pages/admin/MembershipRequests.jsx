@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Check, X, UserMinus, Clock, Users, Archive, Mail } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import { useTranslation } from 'react-i18next';
 
 const STATUS_STYLES = {
   pending: 'bg-accent/10 text-accent-dark',
@@ -24,21 +25,21 @@ function Avatar({ name }) {
 }
 
 function EmailStatus({ status }) {
+  const { t } = useTranslation();
   if (!status) return null;
   if (status === 'sending') {
-    return <p className="text-xs text-muted mt-2 flex items-center gap-1"><Mail size={12} /> Sending confirmation email…</p>;
+    return <p className="text-xs text-muted mt-2 flex items-center gap-1"><Mail size={12} /> {t('members.sending_email')}</p>;
   }
   if (status === 'sent') {
-    return <p className="text-xs text-ink/60 mt-2 flex items-center gap-1"><Mail size={12} /> Confirmation email sent.</p>;
+    return <p className="text-xs text-ink/60 mt-2 flex items-center gap-1"><Mail size={12} /> {t('members.email_sent')}</p>;
   }
-  return <p className="text-xs text-accent-dark mt-2 flex items-center gap-1"><Mail size={12} /> Decision saved, but the email failed to send.</p>;
+  return <p className="text-xs text-accent-dark mt-2 flex items-center gap-1"><Mail size={12} /> {t('members.email_failed')}</p>;
 }
 
 export default function MembershipRequests() {
   const { users, pendingUsers, activeMembers, approveUser, rejectUser, removeUser } = useAuth();
+  const { t } = useTranslation();
   const [removeTarget, setRemoveTarget] = useState(null);
-  // Keyed by _id now, not email — email was only ever a convenient unique
-  // string in the mock version; _id is the real identifier the API uses.
   const [emailStatus, setEmailStatus] = useState({});
 
   const history = users.filter(
@@ -68,27 +69,27 @@ export default function MembershipRequests() {
 
   return (
     <div>
-      <Helmet><title>Manage Members · Soddo Baptist Church</title></Helmet>
+      <Helmet><title>{t('members.manage_title')} · Soddo Baptist Church</title></Helmet>
 
       <section className="bg-ink text-white">
         <div className="mx-auto max-w-content px-5 sm:px-8 pt-16 pb-14">
-          <p className="text-accent font-semibold tracking-wide uppercase text-sm mb-3">Admin</p>
-          <h1 className="text-4xl font-extrabold">Manage Members</h1>
+          <p className="text-accent font-semibold tracking-wide uppercase text-sm mb-3">{t('members.admin')}</p>
+          <h1 className="text-4xl font-extrabold">{t('members.manage_title')}</h1>
         </div>
       </section>
 
       <section className="mx-auto max-w-content px-5 sm:px-8 -mt-8 relative z-10">
         <div className="grid gap-4 sm:grid-cols-3">
-          <StatCard icon={Clock} label="Pending" value={pendingUsers.length} />
-          <StatCard icon={Users} label="Active Members" value={activeMembers.length} />
-          <StatCard icon={Archive} label="History" value={history.length} />
+          <StatCard icon={Clock} label={t('members.pending')} value={pendingUsers.length} />
+          <StatCard icon={Users} label={t('members.active_members')} value={activeMembers.length} />
+          <StatCard icon={Archive} label={t('members.history')} value={history.length} />
         </div>
       </section>
 
       <div className="mx-auto max-w-content px-5 sm:px-8 py-16">
-        <SectionTitle eyebrow="Needs a decision" title="Awaiting Approval" />
+        <SectionTitle eyebrow={t('members.needs_decision')} title={t('members.awaiting_approval')} />
         {pendingUsers.length === 0 ? (
-          <p className="text-muted mb-14">No pending requests right now.</p>
+          <p className="text-muted mb-14">{t('members.no_pending')}</p>
         ) : (
           <div className="flex flex-col gap-3 mb-14">
             {pendingUsers.map((u) => {
@@ -105,10 +106,10 @@ export default function MembershipRequests() {
                     </div>
                     <div className="flex gap-2">
                       <button onClick={() => handleApprove(u._id)} disabled={sending} className="flex items-center gap-1.5 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink/90 disabled:opacity-60">
-                        <Check size={15} /> Approve
+                        <Check size={15} /> {t('members.approve')}
                       </button>
                       <button onClick={() => handleReject(u._id)} disabled={sending} className="flex items-center gap-1.5 rounded-md border border-accent/40 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/5 disabled:opacity-60">
-                        <X size={15} /> Reject
+                        <X size={15} /> {t('members.reject')}
                       </button>
                     </div>
                   </div>
@@ -119,9 +120,9 @@ export default function MembershipRequests() {
           </div>
         )}
 
-        <SectionTitle eyebrow="Current congregation" title="Active Members" />
+        <SectionTitle eyebrow={t('members.current_congregation')} title={t('members.active_members')} />
         {activeMembers.length === 0 ? (
-          <p className="text-muted mb-14">No active members yet.</p>
+          <p className="text-muted mb-14">{t('members.no_active')}</p>
         ) : (
           <div className="flex flex-col gap-3 mb-14">
             {activeMembers.map((u) => (
@@ -134,7 +135,7 @@ export default function MembershipRequests() {
                   </div>
                 </div>
                 <button onClick={() => setRemoveTarget(u)} className="flex items-center gap-1.5 rounded-md border border-accent/40 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/5">
-                  <UserMinus size={15} /> Remove
+                  <UserMinus size={15} /> {t('members.remove')}
                 </button>
               </div>
             ))}
@@ -143,7 +144,7 @@ export default function MembershipRequests() {
 
         {history.length > 0 && (
           <>
-            <SectionTitle eyebrow="Past decisions" title="History" />
+            <SectionTitle eyebrow={t('members.past_decisions')} title={t('members.history')} />
             <div className="flex flex-col gap-2">
               {history.map((u) => (
                 <div key={u._id} className="flex items-center justify-between gap-4 rounded-lg border border-border px-4 py-3">
@@ -166,8 +167,8 @@ export default function MembershipRequests() {
 
       <ConfirmDialog
         open={!!removeTarget}
-        title={`Remove ${removeTarget?.name}?`}
-        body="They'll no longer be able to sign in or access the members area. This doesn't delete their history, and they can request to rejoin later."
+        title={t('members.remove_title', { name: removeTarget?.name })}
+        body={t('members.remove_body')}
         onConfirm={handleConfirmRemove}
         onCancel={() => setRemoveTarget(null)}
       />
