@@ -4,6 +4,10 @@ import expressAsyncHandler from 'express-async-handler';
 import User from '../models/User.js';
 import { generateToken } from '../utils/generateToken.js';
 import { isAuth } from '../middleware/auth.js';
+import crypto from 'crypto';
+// import PasswordResetToken from '../models/PasswordResetToken.js';
+// import { sendPasswordResetEmail } from '../utils/sendEmail.js';
+
 
 const router = express.Router();
 
@@ -76,6 +80,78 @@ router.post(
       token: generateToken(user),
     });
     })
+)
+
+router.post('/forgot-password', async (req, res) => {
+  try {
+    const { email } = req.body;
+    const user = await User.findOne({ email: email.toLowerCase() });
+
+    if (!user) {
+      return res.status(200).json({ message: 'If that email is registered, a reset link has been sent.' });
+    }
+
+   
+    const resetToken = crypto.randomBytes(32).toString('hex');
+    const tokenHash = crypto.createHash('sha256').update(resetToken).digest('hex');
+
+   
+    await PasswordResetToken.create({
+      userId: user._id,
+      tokenHash,
+    });
+
+    const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const resetLink = `${clientUrl}/reset-password?id=${user._id}&token=${resetToken}`;
+
+    await sendPasswordResetEmail(user.email, user.name, resetLink);
+
+    res.status(200).json({ message: 'If that email is registered, a reset link has been sent.' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Server error' });
+  }
+}
+)
+
+
+router.post('/reset-password', async (req, res) => {
+  try {
+    const { id, token, newPassword } = req.body;
+
+    
+    const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
+
+ 
+    const resetRecord = await PasswordResetToken.findOne({ 
+      userId: id, 
+      tokenHash: tokenHash 
+    });
+
+    if (!resetRecord) {
+      return res.status(400).json({ message: 'Invalid or expired password reset token.' });
+    }
+
+
+    const user = await User.findById(id);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found.' });
+    }
+
+ 
+    const salt = await bcrypt.genSalt(10);
+    user.password = await bcrypt.hash(newPassword, salt);
+    await user.save();
+
+   
+    await PasswordResetToken.deleteOne({ _id: resetRecord._id });
+
+    res.status(200).json({ message: 'Password has been reset successfully. You can now log in.' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Server error' });
+  }
+}
 )
 
 router.get(
