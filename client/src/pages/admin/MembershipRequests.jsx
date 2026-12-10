@@ -105,10 +105,10 @@ export default function MembershipRequests() {
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <button onClick={() => handleApprove(u._id)} disabled={sending} className="flex items-center gap-1.5 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink/90 disabled:opacity-60">
+                      <button onClick={() => handleApprove(u._id)} disabled={sending} data-testid="approve-btn" className="flex items-center gap-1.5 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink/90 disabled:opacity-60">
                         <Check size={15} /> {t('members.approve')}
                       </button>
-                      <button onClick={() => handleReject(u._id)} disabled={sending} className="flex items-center gap-1.5 rounded-md border border-accent/40 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/5 disabled:opacity-60">
+                      <button onClick={() => handleReject(u._id)} disabled={sending} data-testid="reject-btn" className="flex items-center gap-1.5 rounded-md border border-accent/40 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/5 disabled:opacity-60">
                         <X size={15} /> {t('members.reject')}
                       </button>
                     </div>

@@ -73,6 +73,7 @@ export default function SermonForm({ mode }) {
             onChange={setField(key)}
             placeholder={placeholder}
             required={key === 'title' || key === 'preacher'}
+            data-testid={`sermon-input-${key}`}
             className="rounded-md border border-border px-4 py-3 text-ink outline-none focus:border-accent"
           />
         ))}
@@ -82,10 +83,11 @@ export default function SermonForm({ mode }) {
           onChange={setField('description')}
           placeholder={t('sermons.description')}
           rows={4}
+          data-testid="sermon-input-description"
           className="rounded-md border border-border px-4 py-3 text-ink outline-none focus:border-accent"
         />
 
-        <button type="submit" disabled={saving} className="self-start mt-2 rounded-md bg-accent px-6 py-2.5 font-semibold text-white hover:bg-accent-dark disabled:opacity-60">
+        <button type="submit" disabled={saving} data-testid="sermon-submit" className="self-start mt-2 rounded-md bg-accent px-6 py-2.5 font-semibold text-white hover:bg-accent-dark disabled:opacity-60">
           {saving ? t('common.saving') : isUpdate ? t('sermons.update_button') : t('sermons.create_button')}
         </button>
       </form>
