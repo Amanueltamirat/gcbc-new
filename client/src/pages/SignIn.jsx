@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useAuth } from '../context/AuthContext';
-import { useTranslation } from 'react-i18next'; // <--- Added
+import { useTranslation } from 'react-i18next';
 
 export default function SignIn() {
   const { signIn, user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const { t } = useTranslation(); // <--- Added
+  const { t } = useTranslation();
   const from = location.state?.from?.pathname || '/';
 
   const [email, setEmail] = useState('');
@@ -76,6 +76,12 @@ export default function SignIn() {
             data-testid="signin-password"
             className="w-full rounded-md border border-border px-4 py-2.5 outline-none focus:border-accent"
           />
+          <div className="flex justify-between items-center mb-1">
+          <label htmlFor="password" className="block text-sm font-medium text-ink">{t('auth.password')}</label>
+          <Link to="/forgot-password" className="text-xs text-accent hover:underline font-medium">
+            {t('auth.forgot_password_link')}
+          </Link>
+        </div>
         </div>
         <button
           type="submit"

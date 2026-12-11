@@ -31,7 +31,19 @@
     "sign_in_link": "ግባ",
     "registration_received": "ምዝገባው ተቀብሏል",
     "registration_desc": "መግባት ከመቻልዎ በፊት አስተዳዳሪው መለያዎን ማጽደቅ አለበት። ይህ እንደተጠናቀቀ እናሳውቅዎታለን።",
-    "password_mismatch": "የይለፍ ቃላቱ አይመሳሰሉም።"
+    "password_mismatch": "የይለፍ ቃላቱ አይመሳሰሉም።",
+    "forgot_password_link": "የይለፍ ቃል ረሱ?",
+    "forgot_password_title": "የይለፍ ቃል ይመልሱ",
+    "forgot_password_desc": "የኢሜይል አድራሻዎን ያስገቡ እና የይለፍ ቃልዎን ለመቀየር አገናኝ እንልክልዎታለን።",
+    "send_reset_link": "የማስተካከያ አገናኝ ላክ",
+    "sending": "በመላክ ላይ...",
+    "reset_email_sent": "በዚህ ኢሜይል መለያ ካለ፣ የይለፍ ቃል ማስተካከያ አገናኝ ተልኳል።",
+    "reset_password_title": "የይለፍ ቃል ያስተካክሉ",
+    "new_password": "አዲስ የይለፍ ቃል",
+    "confirm_new_password": "አዲሱን የይለፍ ቃል ያረጋግጡ",
+    "reset_password_btn": "የይለፍ ቃል አስተካክል",
+    "reset_success": "የይለፍ ቃል በተሳካ ሁኔታ ተስተካክሏል! አሁን መግባት ይችላሉ።",
+    "back_to_signin": "ወደ መግቢያ ተመለስ"
   },
   "common": {
     "loading": "በመጫን ላይ...",

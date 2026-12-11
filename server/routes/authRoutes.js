@@ -5,6 +5,7 @@ import User from '../models/User.js';
 import { generateToken } from '../utils/generateToken.js';
 import { isAuth } from '../middleware/auth.js';
 import crypto from 'crypto';
+import PasswordResetToken from '../models/PasswordResetToken.js';
 // import PasswordResetToken from '../models/PasswordResetToken.js';
 // import { sendPasswordResetEmail } from '../utils/sendEmail.js';
 

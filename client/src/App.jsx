@@ -34,6 +34,8 @@ import MembersFeed from './members/MembersFeed';
 import MemberPostForm from './members/MemberPostForm';
 
 import MembershipRequests from './pages/admin/MembershipRequests';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 
 
 function AppShell() {
@@ -86,6 +88,8 @@ function AppShell() {
 
               <Route path="/admin/members" element={<ProtectedRoute role="admin"><MembershipRequests /></ProtectedRoute>} />
 
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>

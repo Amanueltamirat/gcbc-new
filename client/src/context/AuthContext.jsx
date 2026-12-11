@@ -76,6 +76,23 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const forgotPassword = async (email) => {
+    try {
+      const { data } = await api.post('/auth/forgot-password', { email });
+      return { ok: true, message: data.message };
+    } catch (err) {
+      return { ok: false, message: getErrorMessage(err) };
+    }
+  };
+
+  const resetPassword = async (id, token, newPassword) => {
+    try {
+      const { data } = await api.post('/auth/reset-password', { id, token, newPassword });
+      return { ok: true, message: data.message };
+    } catch (err) {
+      return { ok: false, message: getErrorMessage(err) };
+    }
+  };
 
   const approveUser = async (id) => {
     let target;
@@ -145,6 +162,8 @@ export function AuthProvider({ children }) {
         approveUser,
         rejectUser,
         removeUser,
+        forgotPassword,
+        resetPassword
       }}
     >
       {children}
