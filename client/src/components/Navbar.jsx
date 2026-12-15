@@ -15,7 +15,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { user, isMember, isAdmin, signOut, pendingUsers } = useAuth();
   const { t, i18n } = useTranslation();
-  
+
   const pendingCount = pendingUsers?.length || 0;
   const currentLang = i18n.language || 'en';
 
@@ -66,8 +66,8 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-3 shrink-0">
-          <button 
-            onClick={toggleLanguage} 
+          <button
+            onClick={toggleLanguage}
             data-testid="lang-toggle-desktop"
             className="flex items-center gap-1.5 cursor-pointer rounded-md border border-border px-2.5 py-1.5 text-sm font-medium text-ink hover:bg-paper-2 whitespace-nowrap"
           >
@@ -101,14 +101,27 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* Hamburger icon: ONLY shows on mobile (lg:hidden) */}
-        <button
-          className="lg:hidden text-ink p-2"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* MOBILE ACTIONS: Language toggle + Hamburger */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            onClick={toggleLanguage}
+            data-testid="lang-toggle-mobile-header"
+            aria-label="Toggle language"
+            className="flex items-center gap-1 rounded-md border border-border px-2 py-1.5 text-xs font-semibold text-ink hover:bg-paper-2 whitespace-nowrap"
+          >
+            <Globe size={14} />
+            {currentLang === 'en' ? 'አማርኛ' : 'English'}
+          </button>
+
+          <button
+            className="text-ink p-2"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* MOBILE NAVIGATION */}
