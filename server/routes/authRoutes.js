@@ -103,7 +103,7 @@ router.post('/forgot-password', async (req, res) => {
       tokenHash,
     });
 
-    const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const clientUrl = process.env.CLIENT_URL || 'https://gcbc-1d76.onrender.com';
     const resetLink = `${clientUrl}/reset-password?id=${user._id}&token=${resetToken}`;
 
     await sendPasswordResetEmail(user.email, user.name, resetLink);
