@@ -5,7 +5,6 @@ import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 
 function navClass({ isActive }) {
-  // Added whitespace-nowrap to stop text from wrapping to a second line
   return `text-base lg:text-[17px] font-medium px-1.5 py-2 border-b-2 transition-colors whitespace-nowrap ${
     isActive ? 'border-accent text-ink' : 'border-transparent text-muted hover:text-ink'
   }`;
@@ -33,13 +32,12 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-paper border-b border-border">
-      {/* Reverted to your original max-w-content */}
       <div className="mx-auto max-w-content px-5 sm:px-8 h-24 flex items-center justify-between gap-2">
         <Link to={'/'} className='h-full shrink-0 flex items-center'>
           <img src="/logo.jpg" alt="GCBC-logo" className='h-24' />
         </Link>
 
-        {/* Reverted to lg:flex so it stays on laptops/tablets */}
+        {/* DESKTOP NAVIGATION */}
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-4 flex-nowrap">
           {LINKS.map((l) => (
             <NavLink key={l.to} to={l.to} className={navClass}>
@@ -101,7 +99,7 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* MOBILE ACTIONS: Language toggle + Hamburger */}
+        {/* MOBILE ACTIONS */}
         <div className="flex items-center gap-2 lg:hidden">
           <button
             onClick={toggleLanguage}
@@ -124,9 +122,12 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* MOBILE NAVIGATION */}
+      {/* MOBILE NAVIGATION - FIXED: anchored below header, scrollable, high z-index */}
       {open && (
-        <nav aria-label="Mobile" className="lg:hidden border-t border-border bg-paper px-5 py-4 flex flex-col gap-1 shadow-lg absolute w-full">
+        <nav
+          aria-label="Mobile"
+          className="lg:hidden border-t border-border bg-paper px-5 py-4 flex flex-col gap-1 shadow-lg absolute left-0 right-0 top-full z-50 max-h-[calc(100vh-6rem)] overflow-y-auto"
+        >
           {LINKS.map((l) => (
             <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-md px-3 py-2.5 text-ink hover:bg-paper-2">
               {l.label}
@@ -142,12 +143,12 @@ export default function Navbar() {
               {t('nav.manage_members')} {pendingCount > 0 && `(${pendingCount})`}
             </NavLink>
           )}
-          <div className="h-px bg-border my-2" />
-          <button onClick={toggleLanguage} data-testid="lang-toggle-mobile" className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-ink hover:bg-paper-2 font-semibold">
+          {/* <div className="h-px bg-border my-2" /> */}
+          {/* <button onClick={toggleLanguage} data-testid="lang-toggle-mobile" className="flex items-center gap-2 rounded-md px-3 py-2.5 text-left text-ink hover:bg-paper-2 font-semibold">
             <Globe size={18} />
             {currentLang === 'en' ? 'Switch to አማርኛ' : 'Switch to English'}
-          </button>
-          <div className="h-px bg-border my-2" />
+          </button> */}
+          {/* <div className="h-px bg-border my-2" /> */}
           {user ? (
             <button onClick={() => { signOut(); setOpen(false); }} className="rounded-md px-3 py-2.5 text-left text-ink hover:bg-paper-2">
               {t('nav.sign_out')}
