@@ -4,8 +4,6 @@ import { useAuth } from './AuthContext';
 
 const ContentContext = createContext();
 
-
-
 const normalizeComment = (c) => ({ ...c, id: c._id, date: c.createdAt?.slice(0, 10) });
 const normalizeItem = (doc) => ({
   ...doc,
@@ -22,27 +20,39 @@ const ENDPOINTS = {
 };
 
 export function ContentProvider({ children }) {
-  const { isMember, user } = useAuth();
-
+  const { isMember } = useAuth();
 
   const [sermons, setSermons] = useState([]);
   const [articles, setArticles] = useState([]);
   const [books, setBooks] = useState([]);
   const [memberPosts, setMemberPosts] = useState([]);
 
+  const [loading, setLoading] = useState({
+    sermons: true,
+    articles: true,
+    books: true,
+    memberPosts: false,
+  });
+
   const collections = { sermons, articles, books, memberPosts };
   const setters = { sermons: setSermons, articles: setArticles, books: setBooks, memberPosts: setMemberPosts };
 
-
   const refresh = useCallback(async (collection) => {
+    setLoading((l) => ({ ...l, [collection]: true }));
+
+    // TEMP: remove this 2-second delay after you confirm the spinner appears
+    await new Promise((r) => setTimeout(r, 2000));
+
     try {
-      const { data } = await api.get(ENDPOINTS[collection]);
+      const { data } = await api.get(ENDPOINTS[collection], {
+        // bypass any browser caching so loading state is real
+        headers: { 'Cache-Control': 'no-cache' },
+      });
       setters[collection](data.map(normalizeItem));
-      // console.log(data)
     } catch (err) {
-      // Known gap: no dedicated loading/error UI on the list pages yet
-      // (see README) — at minimum, don't leave an unhandled rejection.
       console.error(`Failed to load ${collection}:`, err);
+    } finally {
+      setLoading((l) => ({ ...l, [collection]: false }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -51,25 +61,24 @@ export function ContentProvider({ children }) {
   useEffect(() => { refresh('articles'); }, [refresh]);
   useEffect(() => { refresh('books'); }, [refresh]);
   useEffect(() => {
-    // MemberPosts is the one collection that isn't public — only fetch it
-    // once we actually know the signed-in user is an approved member.
-    if (isMember) refresh('memberPosts');
-    else setMemberPosts([]);
+    if (isMember) {
+      refresh('memberPosts');
+    } else {
+      setMemberPosts([]);
+      setLoading((l) => ({ ...l, memberPosts: false }));
+    }
   }, [isMember, refresh]);
-
 
   const create = async (collection, item) => {
     try {
       const { data } = await api.post(ENDPOINTS[collection], item);
-    const normalized = normalizeItem(data);
-    setters[collection]((prev) => [normalized, ...prev]);
-    console.log(data)
-    return normalized;
+      const normalized = normalizeItem(data);
+      setters[collection]((prev) => [normalized, ...prev]);
+      return normalized;
     } catch (error) {
-      console.log(error.message)
+      console.error(error.message);
     }
   };
-  
 
   const update = async (collection, id, updates) => {
     const { data } = await api.put(`${ENDPOINTS[collection]}/${id}`, updates);
@@ -85,7 +94,6 @@ export function ContentProvider({ children }) {
 
   const getAll = (collection) => collections[collection];
   const getById = (collection, id) => collections[collection].find((item) => item.id === id);
-
 
   const toggleLike = async (postId) => {
     const { data } = await api.post(`/member-posts/${postId}/like`);
@@ -104,7 +112,11 @@ export function ContentProvider({ children }) {
 
   return (
     <ContentContext.Provider
-      value={{ sermons, articles, books, memberPosts, create, update, remove, getAll, getById, toggleLike, addComment, deleteComment }}
+      value={{
+        sermons, articles, books, memberPosts,
+        loading,
+        create, update, remove, getAll, getById, toggleLike, addComment, deleteComment,
+      }}
     >
       {children}
     </ContentContext.Provider>
