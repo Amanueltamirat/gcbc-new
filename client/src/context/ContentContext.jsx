@@ -39,15 +39,8 @@ export function ContentProvider({ children }) {
 
   const refresh = useCallback(async (collection) => {
     setLoading((l) => ({ ...l, [collection]: true }));
-
-    // TEMP: remove this 2-second delay after you confirm the spinner appears
-    await new Promise((r) => setTimeout(r, 2000));
-
     try {
-      const { data } = await api.get(ENDPOINTS[collection], {
-        // bypass any browser caching so loading state is real
-        headers: { 'Cache-Control': 'no-cache' },
-      });
+      const { data } = await api.get(ENDPOINTS[collection]);
       setters[collection](data.map(normalizeItem));
     } catch (err) {
       console.error(`Failed to load ${collection}:`, err);
