@@ -79,7 +79,7 @@ export default function Footer() {
           </p>
           <ul className="flex flex-col gap-2.5 text-sm">
             <li>+251 92 888 4393</li>
-            <li className="break-all">Perfecttesfa456@gmail.com</li>
+            <li className="break-all">solascriptura123ere@gmail.com</li>
             <li>
               <Link to="/contact" className="text-accent hover:underline font-medium">
                 {t('footer.send_message')}

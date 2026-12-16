@@ -6,9 +6,10 @@ import { useContent } from '../../context/ContentContext';
 import { useAuth } from '../../context/AuthContext';
 import { PLACEHOLDER_YOUTUBE_ID } from '../../data/sermons';
 import { useTranslation } from 'react-i18next';
+import Spinner from '../../components/Spinner';
 
 export default function SermonsList() {
-  const { sermons } = useContent();
+  const { sermons, loading } = useContent();
   const { isAdmin } = useAuth();
   const { t } = useTranslation();
 
@@ -40,7 +41,11 @@ export default function SermonsList() {
       </section>
 
       <div className="mx-auto max-w-content px-5 sm:px-8 py-12">
-        {sermons.length === 0 ? (
+        {loading?.sermons ? (
+          <div className="py-16 flex justify-center">
+            <Spinner size="md" />
+          </div>
+        ) : sermons.length === 0 ? (
           <p className="text-muted">{t('sermons.no_sermons')}</p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

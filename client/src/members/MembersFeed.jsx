@@ -6,10 +6,11 @@ import { useContent } from '../context/ContentContext';
 import { useAuth } from '../context/AuthContext';
 import MemberPostCard from './MemberPostCard';
 import { useTranslation } from 'react-i18next';
+import Spinner from '../components/Spinner';
 
 export default function MembersFeed() {
   const { user, isAdmin } = useAuth();
-  const { memberPosts } = useContent();
+  const { memberPosts, loading } = useContent();
   const { t } = useTranslation();
 
   return (
@@ -42,7 +43,11 @@ export default function MembersFeed() {
       </section>
 
       <div className="mx-auto max-w-2xl px-5 sm:px-8 py-12 flex flex-col gap-6">
-        {memberPosts.length === 0 ? (
+        {loading.memberPosts ? (
+          <div className="py-16 flex justify-center">
+            <Spinner size="md" />
+          </div>
+        ) : memberPosts.length === 0 ? (
           <p className="text-muted">{t('members.no_posts')}</p>
         ) : (
           memberPosts.map((post) => <MemberPostCard key={post.id} post={post} />)

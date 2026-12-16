@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { ContentProvider } from './context/ContentContext';
 
 import SkipLink from './components/SkipLink';
@@ -37,21 +37,7 @@ import MembershipRequests from './pages/admin/MembershipRequests';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 
-
 function AppShell() {
-  const { loadingUser } = useAuth();
-
-  // Brief, deliberate: better than routes flashing a "not signed in" state
-  // for a moment before the stored token finishes verifying against the
-  // server (see AuthContext.jsx).
-  if (loadingUser) {
-    return (
-      <div className="flex min-h-screen items-center justify-center text-muted">
-        Loading…
-      </div>
-    );
-  }
-
   return (
     <ContentProvider>
       <BrowserRouter>
@@ -99,10 +85,6 @@ function AppShell() {
     </ContentProvider>
   );
 }
-
-// localStorage.clear()
-
-// console.log(localStorage)
 
 function App() {
   return (

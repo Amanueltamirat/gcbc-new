@@ -5,9 +5,10 @@ import { Plus } from 'lucide-react';
 import { useContent } from '../../context/ContentContext';
 import { useAuth } from '../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
+import Spinner from '../../components/Spinner';
 
 export default function ArticlesList() {
-  const { articles } = useContent();
+  const { articles, loading } = useContent();
   const { isAdmin } = useAuth();
   const { t } = useTranslation();
 
@@ -39,7 +40,11 @@ export default function ArticlesList() {
       </section>
 
       <div className="mx-auto max-w-content px-5 sm:px-8 py-12">
-        {articles.length === 0 ? (
+        {loading?.articles ? (
+          <div className="py-16 flex justify-center">
+            <Spinner size="md" />
+          </div>
+        ) : articles.length === 0 ? (
           <p className="text-muted">{t('articles.no_articles')}</p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

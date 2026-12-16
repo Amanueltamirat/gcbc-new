@@ -8,15 +8,24 @@ import { getErrorMessage } from '../../api/client';
 import { PLACEHOLDER_YOUTUBE_ID } from '../../data/sermons';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import { useTranslation } from 'react-i18next';
+import Spinner from '../../components/Spinner';
 
 export default function SermonDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { getById, remove } = useContent();
+  const { getById, remove, loading } = useContent();
   const { isAdmin } = useAuth();
   const { t } = useTranslation();
   const [showModal, setShowModal] = useState(false);
   const [deleteError, setDeleteError] = useState(null);
+
+  if (loading?.sermons) {
+    return (
+      <div className="mx-auto max-w-3xl px-5 sm:px-8 py-12 flex justify-center">
+        <Spinner size="md" />
+      </div>
+    );
+  }
 
   const sermon = getById('sermons', id);
 
@@ -44,7 +53,7 @@ export default function SermonDetail() {
 
   return (
     <div className="mx-auto max-w-3xl px-5 sm:px-8 py-12">
-      <Helmet><title>{sermon.title} · Soddo Baptist Church</title></Helmet>
+      <Helmet><title>{sermon.title} · Grace Community Baptist Church</title></Helmet>
 
       <p className="text-accent text-sm font-semibold uppercase">{sermon.series}</p>
       <h1 className="text-3xl sm:text-4xl font-extrabold text-ink mt-1 mb-2">{sermon.title}</h1>
@@ -52,13 +61,30 @@ export default function SermonDetail() {
 
       <div className="aspect-video rounded-lg overflow-hidden bg-ink mb-8">
         {hasVideo ? (
-          <iframe className="h-full w-full" src={`https://www.youtube.com/embed/${sermon.youtubeId}`} title={sermon.title} allowFullScreen />
+          <iframe
+            className="h-full w-full"
+            src={`https://www.youtube.com/embed/${sermon.youtubeId}`}
+            title={sermon.title}
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
         ) : (
           <div className="flex h-full items-center justify-center text-white/50 text-sm">
             {t('sermons.video_soon')}
           </div>
         )}
       </div>
+
+      {hasVideo && (
+        <a
+          href={`https://www.youtube.com/watch?v=${sermon.youtubeId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mb-6 inline-block text-sm font-semibold text-accent hover:underline"
+        >
+          Watch on YouTube →
+        </a>
+      )}
 
       <p className="text-ink/80 leading-relaxed">{sermon.description}</p>
 
