@@ -188,7 +188,7 @@
     "doctrine": "Doctrine",
     "leadership": "Leadership",
     "hero_location": "Wolaita Soddo, Ethiopia",
-    "welcome_title": "Welcome to {church} Church",
+    "welcome_title": "Welcome to {{church}} Church",
     "hero_desc": "A reformed Baptist congregation, gathered around the Word since 2018.",
     "why_gather": "Why we gather",
     "our_mission": "Our Mission",

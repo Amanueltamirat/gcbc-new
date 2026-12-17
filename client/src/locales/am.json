@@ -188,7 +188,7 @@
     "doctrine": "ትምህርት",
     "leadership": "መሪነት",
     "hero_location": "ወላይታ ሶዶ፣ ኢትዮጵያ",
-    "welcome_title": "እንኳን ወደ {church} ቤተክርስቲያን በደህና መጡ",
+    "welcome_title": "እንኳን ወደ {{church}} ቤተክርስቲያን በደህና መጡ",
     "hero_desc": "ከ2018 ዓ.ም ጀምሮ በቃሉ ዙሪያ የተሰበሰበች የተሻሻለች የባፕቲስት ጉባኤ።",
     "why_gather": "ለምን እንሰበሰባለን",
     "our_mission": "ተልዕኮአችን",

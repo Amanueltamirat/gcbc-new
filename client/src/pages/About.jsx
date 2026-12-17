@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import leadership from '../data/leadership';
 import { useTranslation } from 'react-i18next';
+import gcbcImg from '../assets/gcbc.jpg';
 
 export default function About() {
   const { t } = useTranslation();
@@ -19,12 +20,12 @@ export default function About() {
       <Helmet><title>{t('nav.about')} · GCBC</title></Helmet>
 
       <section
-        className="relative flex min-h-80 items-end bg-cover bg-center text-white"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1543429257-6ac2fda07f61?w=1600&q=80')" }}
+        className="relative flex min-h-80 items-end bg-center bg-contain text-white"
+        style={{ backgroundImage: `url(${gcbcImg})`  }}
       >
-        <div className="absolute inset-0 bg-linear-to-t from-stone-400 via-ink/60 to-ink/20" />
-        <div className="relative mx-auto max-w-content w-full px-5 sm:px-8 pb-14">
-          <p className="text-amber-700 font-semibold tracking-wide uppercase text-sm mb-3">
+        <div className="absolute inset-0 bg-linear-to-t from-stone-950 via-ink/60 to-ink/20" />
+        <div className="relative mx-auto max-w-content w-full px-5 sm:px-8 pb-10">
+          <p className="text-amber-500 font-semibold tracking-wide uppercase text-sm mb-3">
             {t('about.hero_location')}
           </p>
           <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight">
